@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Computer-Based Pre-Test | WCCAS</title>
+  <link rel="icon" href="assets/img/logo.jpg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header id="siteHeader">
+    <img src="assets/img/logo.jpg" alt="West Central College of Arts and Science logo">
+    <div class="brand">
+      <p>West Central College of Arts and Science Inc.</p>
+      <h1>COMPUTER-BASED PRE-TEST</h1>
+    </div>
+    <div id="userBox" hidden>
+      <span id="userName"></span>
+      <button type="button" id="logoutBtn" class="btn light">Sign Out</button>
+    </div>
+  </header>
+
+  <div id="examBar" hidden>
+    <div id="timer" role="timer"><small>TIME LEFT</small><strong id="timeText">60:00</strong></div>
+    <div class="exam-info">
+      <strong id="examTitle">Pre-Test</strong>
+      <span id="progressText"></span>
+      <span id="saveState"></span>
+    </div>
+  </div>
+
+  <div id="message" role="alert" hidden></div>
+  <noscript><p class="card">Please enable JavaScript to use this website.</p></noscript>
+
+  <main>
+    <!-- Home: sign in and sign up -->
+    <section id="homeView" class="auth" hidden>
+      <form id="loginForm" class="card">
+        <h2>Sign In</h2>
+        <p class="hint">For students and the CBA Administrator.</p>
+        <label>Username<input name="username" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="btn">Sign In</button>
+      </form>
+      <form id="signupForm" class="card">
+        <h2>Student Sign Up</h2>
+        <p class="hint">New students register here once.</p>
+        <label>Full Name<input name="full_name" placeholder="DELA CRUZ, JUAN C." maxlength="120" required></label>
+        <label>ID Number / Username<input name="username" placeholder="delacruzjuan" minlength="4" maxlength="30" pattern="[A-Za-z0-9._\-]+" title="Letters, numbers, dot, dash or underscore; no spaces" autocomplete="off" required></label>
+        <label>Password (at least 8 characters)<input name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></label>
+        <label>Confirm Password<input name="confirm" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></label>
+        <button class="btn">Sign Up</button>
+      </form>
+    </section>
+
+    <!-- Student dashboard -->
+    <section id="studentView" hidden>
+      <div class="card center">
+        <h2 id="welcome"></h2>
+        <p id="attemptInfo"></p>
+        <ul class="rules">
+          <li>You have <b>1 hour</b> to finish. The timer starts when you click the button.</li>
+          <li>The timer keeps running even if you close the browser or sign out.</li>
+          <li>When time is up, your answers are submitted automatically.</li>
+          <li>You are allowed <b>2 attempts</b> only.</li>
+        </ul>
+        <div class="actions">
+          <button type="button" id="takeBtn" class="btn big" hidden>Take the Pre-Test</button>
+          <button type="button" id="scoreBtn" class="btn big gray" hidden>View Score</button>
+        </div>
+      </div>
+      <div id="scoreBox" class="card" hidden></div>
+    </section>
+
+    <!-- Examination -->
+    <section id="examView" hidden>
+      <form id="examForm"></form>
+      <div class="card center">
+        <p id="remaining"></p>
+        <button type="button" id="submitBtn" class="btn big" hidden>Submit</button>
+      </div>
+    </section>
+
+    <!-- CBA Admin -->
+    <section id="adminView" hidden>
+      <nav class="tabs">
+        <button type="button" data-tab="results">Exam Results</button>
+        <button type="button" data-tab="editor">Edit Examination &amp; Answers</button>
+        <button type="button" data-tab="scores">Edit Scores</button>
+      </nav>
+
+      <div id="tab-results" class="tab" hidden>
+        <div class="toolbar">
+          <button type="button" id="generateBtn" class="btn">Generate Results</button>
+          <button type="button" id="saveReportBtn" class="btn">Save to Database</button>
+          <button type="button" id="pdfBtn" class="btn">Save as PDF</button>
+          <button type="button" id="printBtn" class="btn">Print</button>
+          <label class="inline">Saved reports
+            <select id="savedList"></select>
+          </label>
+        </div>
+        <div id="report" class="card"></div>
+      </div>
+
+      <div id="tab-editor" class="tab" hidden>
+        <div class="toolbar">
+          <button type="button" id="addQuestionBtn" class="btn">Add Question</button>
+          <button type="button" id="recheckBtn" class="btn gray">Recheck Submitted Scores</button>
+          <span id="questionCount"></span>
+        </div>
+        <p class="hint">Click <b>Save</b> on each question you change. Changes apply to attempts started afterwards. After correcting an answer key, use <b>Recheck Submitted Scores</b> to re-grade earlier attempts.</p>
+        <div id="editorList"></div>
+      </div>
+
+      <div id="tab-scores" class="tab" hidden>
+        <form id="passingForm" class="toolbar">
+          <label class="inline">Passing mark (%) <input id="passingInput" type="number" min="1" max="100" required></label>
+          <button class="btn">Save Passing Mark</button>
+          <input id="scoreSearch" type="search" placeholder="Search student name or ID">
+        </form>
+        <p class="hint">Leave Remarks blank for automatic PASSED / FAILED. Clear the Score box to restore the computed score.</p>
+        <div id="scoreTable" class="card"></div>
+        <div id="detailBox" class="card" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/student.js"></script>
+  <script src="assets/js/admin.js"></script>
+  <script src="assets/js/start.js"></script>
+</body>
+</html>
